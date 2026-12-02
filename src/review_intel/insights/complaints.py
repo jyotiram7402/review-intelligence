@@ -89,7 +89,8 @@ class ComplaintPrioritizer:
         visual_proof = (
             analysis.visual is not None and analysis.visual.defect_probability >= threshold
         )
-        voice_proof = analysis.consistency.text_audio is not None and analysis.consistency.consistent
+        consistency = analysis.consistency
+        voice_proof = consistency.text_audio is not None and consistency.consistent
         return visual_proof or voice_proof
 
     def _build_issue(
