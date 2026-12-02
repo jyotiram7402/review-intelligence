@@ -1,0 +1,50 @@
+models:
+  backend: transformer
+  device: cpu
+  batch_size: 16
+  text_encoder: sentence-transformers/all-distilroberta-v1
+  sentiment: cardiffnlp/twitter-roberta-base-sentiment-latest
+  aspect_sentiment: yangheng/deberta-v3-base-absa-v1.1
+  ai_detector: openai-community/roberta-base-openai-detector
+  speech_recognition: openai/whisper-small
+  speech_encoder: facebook/wav2vec2-base
+  vision_language: openai/clip-vit-base-patch32
+  generator: google/flan-t5-base
+  authenticity_head: null
+  enable_audio: true
+  enable_vision: true
+
+preprocessing:
+  sample_rate: 16000
+  max_audio_seconds: 120
+  max_image_side: 1024
+  language: en
+
+fusion:
+  text_audio_range: [0.2, 0.6]
+  text_image_range: [0.15, 0.28]
+  consistency_threshold: 0.5
+
+authenticity:
+  ai_threshold: 0.7
+  fake_threshold: 0.55
+  duplicate_similarity: 0.92
+  ai_model_weight: 0.7
+  head_weight: 0.5
+  reliability:
+    duplicate: 0.9
+    rating_mismatch: 0.6
+    promotional: 0.6
+    cross_modal: 0.45
+    reviewer_burst: 0.5
+
+priority:
+  frequency_weight: 0.45
+  intensity_weight: 0.25
+  critical_weight: 0.2
+  verification_weight: 0.1
+  critical_threshold: 0.75
+  high_threshold: 0.5
+  medium_threshold: 0.3
+  visual_defect_threshold: 0.5
+  max_samples: 3

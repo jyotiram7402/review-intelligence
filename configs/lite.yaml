@@ -1,0 +1,6 @@
+models:
+  backend: lite
+  device: cpu
+  enable_audio: false
+  enable_vision: false
+  generator: null
