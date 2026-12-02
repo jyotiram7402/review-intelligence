@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    image: review-intelligence:latest
+    environment:
+      REVIEW_INTEL_CONFIG: /app/configs/default.yaml
+    ports:
+      - "8000:8000"
+    volumes:
+      - model-cache:/app/.cache/huggingface
+
+  dashboard:
+    image: review-intelligence:latest
+    depends_on:
+      - api
+    environment:
+      REVIEW_INTEL_CONFIG: /app/configs/default.yaml
+    command: ["streamlit", "run", "src/review_intel/dashboard/app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    ports:
+      - "8501:8501"
+    volumes:
+      - model-cache:/app/.cache/huggingface
+
+volumes:
+  model-cache:
